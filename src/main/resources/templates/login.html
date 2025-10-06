@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login 🎄</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fef6e4, #f0f9ff, #fcefee);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-container {
+            background-color: #ffffff;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 380px;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            color: #c0392b;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            text-align: left;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #c0392b;
+            outline: none;
+            box-shadow: 0 0 6px rgba(192,57,43,0.3);
+        }
+
+        button {
+            background-color: #c0392b;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #962d22;
+        }
+
+        p {
+            margin-top: 18px;
+            color: #555;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #0056b3;
+        }
+
+        .success-message {
+            color: green;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .error-message {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -50px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            font-size: 1.4em;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            opacity: 0.95;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.5; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="snowflakes"></div>
+
+<div class="login-container">
+    <h2>🎅 Secret Santa Login</h2>
+
+    <div th:if="${param.error}">
+        <p class="error-message">❌ Incorrect Username or Password</p>
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div>
+            <label>Username:</label>
+            <input type="text" name="username" required/>
+        </div>
+        <div>
+            <label>Password:</label>
+            <input type="password" name="password" required/>
+        </div>
+        <button type="submit">🎁 Login</button>
+    </form>
+
+    <p>Don't have an account? <a th:href="@{/register}">Register here</a></p>
+
+    <div th:if="${param.registered}">
+        <p class="success-message">✅ Registration successful! Please login.</p>
+    </div>
+</div>
+
+<script>
+    (function(){
+        const container = document.getElementById('snowflakes');
+        const symbols = ["❄️","🎁","⭐"];
+        const total = 22;
+        for(let i=0;i<total;i++){
+            const el = document.createElement('div');
+            el.className = 'snowflake';
+            el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+            el.style.left = (Math.random()*100) + 'vw';
+            el.style.fontSize = (0.9 + Math.random()*1.4) + 'em';
+            el.style.animationDuration = (6 + Math.random()*10) + 's';
+            el.style.animationDelay = (Math.random()*6) + 's';
+            container.appendChild(el);
+        }
+    })();
+</script>
+
+</body>
+</html>

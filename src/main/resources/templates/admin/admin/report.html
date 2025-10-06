@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h1>Pairing Report</h1>
+<p>Generation: <span th:text="${result.generationId}"></span></p>
+
+<h2>Pairs</h2>
+<table>
+    <tr><th>Giver</th><th>Receiver</th></tr>
+    <tr th:each="p : ${result.pairs}">
+        <td th:text="${p.giver.fullName} + ' (' + p.giver.username + ')'"></td>
+        <td th:text="${p.receiver.fullName} + ' (' + p.receiver.username + ')'"></td>
+    </tr>
+</table>
+
+<h2>Leftovers</h2>
+<div th:if="${#lists.isEmpty(result.leftovers)}">None</div>
+<ul th:each="l : ${result.leftovers}">
+    <li th:text="${l.fullName} + ' (' + l.username + ')'"></li>
+</ul>
+</body>
+</html>

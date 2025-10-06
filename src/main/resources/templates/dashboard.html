@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Secret Santa Dashboard 🎅</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom, #fff0f0, #eafaf1);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: #fffbea;
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            color: #b22222;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        a {
+            display: inline-block;
+            background-color: #c0392b;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            margin: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s ease-in-out;
+        }
+
+        a:hover {
+            background-color: #922b21;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background-color: #7f8c8d;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+        }
+
+        .logout-btn:hover {
+            background-color: #5d6d73;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -50px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            font-size: 1.5em;
+            color: #c0392b;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg) opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="snowflakes"></div>
+
+<div class="container">
+    <h1>🎄 Welcome, <span th:text="${username}">User</span>!</h1>
+    <p>Ho-ho-ho! This is your Secret Santa Dashboard 🎅</p>
+
+    <a th:href="@{/admin}" sec:authorize="hasRole('ADMIN')">🎁 Admin Dashboard</a>
+    <a th:href="@{/employee}" sec:authorize="hasAnyRole('EMPLOYEE','ADMIN')">🎅 Employee Dashboard</a>
+
+    <form th:action="@{/logout}" method="post" style="display:inline;">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <button type="submit" class="logout-btn">🚪 Logout</button>
+    </form>
+</div>
+
+<script>
+    const snowflakesContainer = document.getElementById("snowflakes");
+    const symbols = ["❄️","🎁","⭐"];
+    const total = 30;
+
+    for(let i=0; i<total; i++){
+        const flake = document.createElement("div");
+        flake.classList.add("snowflake");
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (Math.random() * 1.5 + 1) + "em";
+        flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        snowflakesContainer.appendChild(flake);
+    }
+</script>
+
+</body>
+</html>

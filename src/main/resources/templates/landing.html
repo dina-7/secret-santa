@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Secret Santa AP<span class="ping">PING</span> 🎄</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fef6e4, #f0f9ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .gift-fall {
+            position: fixed;
+            top: -50px;
+            font-size: 1.5em;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.7; }
+        }
+
+        .landing-container {
+            text-align: center;
+            z-index: 2;
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: 700;
+            color: #c0392b;
+        }
+
+        .ping {
+            color: #1B4A64;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .loader-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 25px auto 0;
+        }
+
+        .loader-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 24px solid #1B4A64;
+            background: transparent;
+            box-shadow: 0 0 20px rgba(27,74,100,0.5);
+            position: relative;
+        }
+
+        .santa {
+            position: absolute;
+            font-size: 36px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(60px);
+            transform-origin: -50% 0%;
+            animation: orbit 5s linear forwards;
+        }
+
+        .gift {
+            position: absolute;
+            font-size: 36px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) translateX(60px);
+            transform-origin: -50% 0%;
+        }
+
+        @keyframes orbit {
+            0%   { transform: translate(-50%, -50%) rotate(0deg) translateX(60px) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) translateX(60px) rotate(-360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <meta http-equiv="refresh" content="5;url=/login">
+</head>
+<body>
+
+<div id="falling-gifts"></div>
+
+<div class="landing-container">
+    <h1>Secret Santa AP<span class="ping">PING</span> 🎁</h1>
+
+    <div class="loader-container">
+        <div class="loader-circle">
+            <div class="santa">🎅</div>
+            <div class="gift">🎁</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function(){
+        const container = document.getElementById('falling-gifts');
+        const symbols = ["🎁","❄️","⭐"];
+        const total = 25;
+        for(let i=0;i<total;i++){
+            const el = document.createElement('div');
+            el.className = 'gift-fall';
+            el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+            el.style.left = (Math.random()*100) + 'vw';
+            el.style.fontSize = (0.8 + Math.random()*1.5) + 'em';
+            el.style.animationDuration = (4 + Math.random()*6) + 's';
+            el.style.animationDelay = (Math.random()*3) + 's';
+            container.appendChild(el);
+        }
+    })();
+</script>
+
+</body>
+</html>

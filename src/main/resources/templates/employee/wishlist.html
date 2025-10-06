@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Wishlist 🎁</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fef6e4, #f0f9ff, #fcefee);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -50px;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            font-size: 1.5em;
+            color: #e74c3c;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.5; }
+        }
+
+        .wishlist-container {
+            position: relative;
+            background-color: #fff;
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 420px;
+            animation: fadeIn 0.8s ease-in-out;
+            z-index: 2;
+        }
+
+        h2 {
+            color: #c0392b;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        form {
+            margin-bottom: 25px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #c0392b;
+            outline: none;
+            box-shadow: 0 0 6px rgba(192,57,43,0.3);
+        }
+
+        button {
+            background-color: #c0392b;
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-left: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #962d22;
+            transform: translateY(-2px);
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        li {
+            background-color: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #c0392b;
+            font-size: 16px;
+            color: #333;
+            transition: 0.3s;
+        }
+
+        li:hover {
+            background-color: #fff5f5;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        a:hover {
+            color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<div id="snowflakes"></div>
+
+<div class="wishlist-container">
+    <h2>🎁 My Wishlist</h2>
+
+    <form th:action="@{/employee/wishlist/add}" method="post">
+        <input type="text" name="description" placeholder="Add desired gift..." required/>
+        <button type="submit">➕ Add</button>
+    </form>
+
+    <ul>
+        <li th:each="item : ${wishlist}" th:text="${item.description}">Gift idea</li>
+    </ul>
+
+    <a th:href="@{/employee/my-target}">🎄 Back to My Target</a>
+</div>
+
+<script>
+    const snowflakesContainer = document.getElementById("snowflakes");
+    const symbols = ["❄️","🎁","⭐"];
+    const total = 25;
+
+    for(let i=0; i<total; i++){
+        const flake = document.createElement("div");
+        flake.classList.add("snowflake");
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (Math.random() * 1.5 + 1) + "em";
+        flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        snowflakesContainer.appendChild(flake);
+    }
+</script>
+</body>
+</html>
